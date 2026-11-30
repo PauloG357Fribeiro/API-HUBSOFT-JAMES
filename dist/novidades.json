@@ -1,0 +1,175 @@
+[
+  {
+    "versao": "2.0.4",
+    "data": "2026-11-24",
+    "itens": [
+      "Sinal da fibra também nas OLTs VSOL (Lobos, Marielza, San Mares/Guaritá, Cruz Branca/Lagoa dos Peixes, Fidel e Laranjeiras): o James acha a ONU pelo MAC do cliente e mostra o sinal em dBm, com cor pela qualidade.",
+      "O 'Consultando…' agora aparece assim que o status do cliente começa a ser buscado (antes só depois), para ficar claro que o sinal está vindo.",
+      "Rádio: o nome do AP é um link. Clique nele para abrir o AP já logado, sem digitar senha.",
+      "Mais confiável: se a consulta de status, de sinal ou do cliente falhar, a extensão tenta de novo sozinha em vez de ficar sem dados até o F5. O botão azul de ressincronizar agora refaz também o status e o sinal.",
+      "Corrigido: o 'Login' do cliente às vezes deixava de ser clicável depois de reconsultar. E em chat sem dados (cliente achado só pelo telefone) agora aparecem Plano, Status, ITTV e sinal.",
+      "Quando a extensão é atualizada com o James aberto, aparece um aviso com o botão 'Recarregar agora' (a aba aberta antes da atualização para de funcionar até recarregar)."
+    ]
+  },
+  {
+    "versao": "2.0.3",
+    "data": "2026-11-22",
+    "itens": [
+      "Rádio também para clientes de plano de 50 MB ou menos (não só os da planilha de APs); a consulta só acontece se o aparelho for um rádio Ubiquiti airOS.",
+      "Se o programa HubAuto (instalador) estiver fechado ou não instalado, a linha do Rádio mostra os botões 'Abrir o HubAuto' (o Chrome pede permissão para abrir o programa) e 'Instalar'. Depois de abrir, a consulta é refeita sozinha. Precisa do HubAuto 0.1.4 ou mais novo para o botão Abrir funcionar."
+    ]
+  },
+  {
+    "versao": "2.0.2",
+    "data": "2026-11-22",
+    "itens": [
+      "Sinal da fibra direto no James: abaixo do ITTV aparece 'Sinal Fibra: -xx,xx dBm' (cor pela qualidade), com 'Consultando…' animado enquanto busca. Vale para as OLTs Ubiquiti UFiber.",
+      "Rádio direto no James: sinal, ruído e CCQ, qualidade e capacidade do airMAX, AP (nome e MAC), situação da LAN0 (PoE) e se o roteador do cliente é um Deco ou foi resetado de fábrica. Precisa do programa HubAuto (instalador) instalado neste PC, versão 0.1.3 ou mais nova; sem ele o James mostra o aviso com o link para instalar.",
+      "ABRIR OLT (UFiber): depois do login, a extensão abre a lista de ONUs e já pesquisa o nome do cliente, avisando cada etapa. Se não achar, explica o que pode ter acontecido (outra OLT, ONU com outro nome, desconfigurada).",
+      "Login automático em equipamento: botão '✕ cancelar (Esc)' no aviso de tentativa e roteador que dá 404 com o marcador da extensão é reaberto sem ele.",
+      "Resumo de agenda: '(INSERIR_REGIAO)' agora é uma palavra só, para trocar com duplo clique."
+    ]
+  },
+  {
+    "versao": "2.0.1",
+    "data": "2026-11-20",
+    "itens": [
+      "Login automático em equipamento: novo botão '✕ cancelar (Esc)' no aviso de tentativa (ou tecla Esc) para parar o login na hora, sem bloquear o equipamento com tentativas demais.",
+      "Roteador que responde 404 ao abrir com o marcador da extensão: a extensão reabre sozinha o endereço sem o marcador e continua o login.",
+      "Resumo de agenda: o texto '(INSERIR_REGIAO)' agora é uma palavra só, para trocar com duplo clique."
+    ]
+  },
+  {
+    "versao": "2.0.0",
+    "data": "2026-11-18",
+    "itens": [
+      "Conexão com o instalador HubAuto (programa no PC): a extensão avisa o instalador quando para de responder ou dá erro, e o instalador pode recarregar só a página de atendimento do James, sem reiniciar o Chrome.",
+      "Nova permissão: acesso à porta local do instalador (127.0.0.1) e ao endereço do James, só para esse recarregamento.",
+      "Registro de atividade: a extensão envia ao instalador HubAuto o que foi feito (chamado aberto, SAC encerrado, agenda, tag trocada, login em equipamento, erros), com o cliente do chat, para a aba Atividade do instalador."
+    ]
+  },
+  {
+    "versao": "1.9.1",
+    "data": "2026-11-18",
+    "itens": [
+      "Chat sem código do cliente: quando o cadastro é achado pelo número de telefone, a linha 'Cliente:' passa a mostrar '(código) nome' com o link para o HubSoft, igual aos chats normais.",
+      "A etiqueta 'CADASTRO ENCONTRADO PELO NÚMERO DE TELEFONE' agora mostra o código e o nome do cliente em azul, em uma terceira linha."
+    ]
+  },
+  {
+    "versao": "1.9.0",
+    "data": "2026-11-16",
+    "itens": [
+      "Login automático nas OLT (VSOL, TP-Link e Ubiquiti UFiber): ao clicar em ABRIR OLT a extensão entra sozinha com as senhas de OLT. O preenchimento agora espera o painel carregar, confere se o texto ficou e digita como uma pessoa, para funcionar em painéis modernos.",
+      "Agenda: ao clicar em Confirmado, a mensagem 'Confirmado o agendamento para (dia e período)' + 'Obrigado!' já fica preenchida no chat. É só apertar Enter.",
+      "Novo botão azul de ressincronizar, o primeiro ao lado do sino: limpa tudo e consulta de novo cliente, agenda e versão. Ele pisca ao abrir o chat, depois de 30 segundos e depois de 2 minutos.",
+      "Quando a consulta dá erro, aparece 'Tentar novamente'. Se falhar de novo, aparece 'Reiniciar extensão e página'.",
+      "Chat com o cliente só pelo nome (sem código nem CPF): o cadastro é buscado pelo número de telefone, com ou sem o 9, e a tag 'CADASTRO ENCONTRADO PELO NÚMERO DE TELEFONE' avisa. Só vale se houver um único cadastro com esse número.",
+      "Corrigido: a tag '5 - Confirmação de visita' às vezes não trocava ao enviar o protocolo de campo. Agora a extensão espera o envio e confere até 3 vezes."
+    ]
+  },
+  {
+    "versao": "1.8.2",
+    "data": "2026-11-16",
+    "itens": [
+      "VSOL autologin"
+    ]
+  },
+  {
+    "versao": "1.8.1",
+    "data": "2026-11-12",
+    "itens": [
+      "Ao enviar o protocolo de um chamado técnico (agendamento de campo), a tag do chat passa para '5 - Confirmação de visita'.",
+      "Login automático no equipamento bem mais confiável: espera o equipamento responder antes de tentar a próxima senha, acha o botão Login/Entrar em mais modelos (TP-Link, airOS) e preenche usuário e senha de forma que o painel aceita.",
+      "Antenas (porta padrão 80/443) agora entram sozinhas com o usuário e a senha de antena, e roteadores continuam com as senhas de roteador.",
+      "Corrigido: o login automático não ativava quando o equipamento redirecionava de http para https, e o aviso dizia 'já estava logado' mesmo tendo sido a extensão a logar."
+    ]
+  },
+  {
+    "versao": "1.8.0",
+    "data": "2026-11-06",
+    "itens": [
+      "SAC: na tela de protocolo enviado, novo botão 'Enviar protocolo e encerrar (automático)' que manda a mensagem e já marca o chat como Atendido (sem mexer na tag).",
+      "Agenda: o botão 'Confirmado' agora também troca a tag do chat para '1 - Tratativa Campo'.",
+      "Novo: botão 'Acessar equipamento' no popup de login do cliente tenta logar sozinho no roteador/antena com as senhas padrão da empresa (até 3 tentativas); para e avisa se achar captcha, não achar o formulário ou esgotar as tentativas.",
+      "Se a extensão der erro, o ícone ganha um aviso vermelho e o painel do ícone vira um botão único para recarregar a extensão e a página.",
+      "Painel do ícone: Portfólio virou atalho para 'chrome://extensions'; versão instalada aparece no painel e no nome do ícone."
+    ]
+  },
+  {
+    "versao": "1.7.6",
+    "data": "2026-10-31",
+    "itens": [
+      "Agenda: novo botão “Encerrar chat” no selo EXECUTADO. Pede confirmação, troca a tag para “4 - Feedback Atendimento”, marca o chat como Atendido e grava.",
+      "Histórico de chats: a conversa de cada chat que você marca como Atendido é guardada no painel de satisfação, com atendente, número, última tag, código HubSoft, CPF e nome do cadastro. Chat que só some da lista não conta mais como encerrado.",
+      "O botão Encerramento Automático volta a aparecer; o radar de chats foi desligado."
+    ]
+  },
+  {
+    "versao": "1.7.4",
+    "data": "2026-10-30",
+    "itens": [
+      "Agenda: o botão 'Executado' agora troca de verdade a tag do chat para '4 - Feedback Atendimento' (usa o mesmo menu de marcadores do James) e confere depois se mudou.",
+      "Pós-atendimento: chat encerrado com a tag 'Tratativa Campo' ou 'Feedback Atendimento' é enviado ao painel na hora, que confere se o caso já estava lá e salva se faltar (aparece na linha de andamento do James).",
+      "Pós-atendimento: o painel passa a mostrar o nome do contato como aparece na lista de chats do James (nem sempre é o do cliente), só para ajudar a localizar o chat."
+    ]
+  },
+  {
+    "versao": "1.7.3",
+    "data": "2026-10-29",
+    "itens": [
+      "Agenda: o botão 'Reagendar' agora move o evento para a agenda audicom2002@gmail.com (mesmo dia e horário) com REAGENDAR no título. Só o Reagendar vai para essa conta.",
+      "Agenda: novo botão 'Definir equipe, dia e hora' nos eventos aguardando agendamento ou a reagendar: escolhe a equipe de campo, o dia e a hora, e o evento vai para a agenda da equipe.",
+      "Agenda: 'Executado' também troca a tag do chat para '4 - Feedback Atendimento' (o alerta de confirmação avisa).",
+      "ITTV: quando não há pacote, mostra 'Não possui nenhum pacote'."
+    ]
+  },
+  {
+    "versao": "1.7.2",
+    "data": "2026-10-29",
+    "itens": [
+      "Agenda: botão 'Executado' na lista da agenda do cliente marca a visita como EXECUTADA no Google Agenda (pede confirmação). O cliente entra na fila de pós-atendimento. O 'Neutro' também desfaz o Executado."
+    ]
+  },
+  {
+    "versao": "1.7.1",
+    "data": "2026-10-29",
+    "itens": [
+      "Pós-atendimento: os chats do James ganham a etiqueta \"HubAuto · Pendente / Em andamento / Finalizado · pode encerrar\" quando o cliente tem um retorno pós-visita no painel de satisfação. Clicar na etiqueta abre o caso no painel. Só números do chat, telefone e atendente vão ao servidor interno; nunca nome do contato nem mensagens.",
+      "Correção: quem atualizou pelo atualizador.bat para a 1.7.0 ficou com a extensão quebrada (faltava um arquivo). Agora o login do ITTV vive dentro do arquivo principal."
+    ]
+  },
+  {
+    "versao": "1.7.0",
+    "data": "2026-10-28",
+    "itens": [
+      "ITTV: abaixo do Status aparece se o cliente tem ITTV Plus. Clicando: login (e-mail) e senha (CPF) para copiar, botão 'Copiar mensagem' com o texto pronto para colar no chat e botão 'Testar login' que sai da conta que estiver aberta no ITTV e entra sozinho com o login do cliente."
+    ]
+  },
+  {
+    "versao": "1.6.10",
+    "data": "2026-10-27",
+    "itens": [
+      "Correção: o aviso de novidades abria em qualquer site; agora só abre no James."
+    ]
+  },
+  {
+    "versao": "1.6.9",
+    "data": "2026-10-27",
+    "itens": [
+      "Agenda: botão 'Neutro' remove as tags CONFIRMADO/REAGENDAR do evento.",
+      "Agenda: botão 'Verificar de novo' busca a agenda no Google outra vez para conferir se a marcação pegou.",
+      "Agenda: botão 'Mensagem' (evento agendado com equipe) preenche no chat a saudação, o dia e o período (manhã/tarde) e pergunta se pode confirmar na agenda. Você revisa e envia.",
+      "Agenda: a tag ganha ⚠ quando o evento é hoje ou amanhã e ainda não foi confirmado.",
+      "Novidades abrem sozinhas uma vez a cada versão nova."
+    ]
+  },
+  {
+    "versao": "1.6.8",
+    "data": "2026-10-27",
+    "itens": [
+      "Agenda: ao clicar na tag AGENDADO abre a lista com 'Ir no evento', 'Confirmado' e 'Reagendar' (marca direto no Google Agenda, para quando o cliente confirma).",
+      "Novidades: clicar na bolinha 'HubAuto conectado' mostra o histórico do que mudou em cada versão. Aparece 'NOVIDADES' ao lado quando há algo que você ainda não viu."
+    ]
+  }
+]
