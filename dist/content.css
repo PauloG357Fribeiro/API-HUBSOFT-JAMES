@@ -522,6 +522,8 @@
 #hubauto-status.hubauto-status-aviso i,
 #hubauto-status.hubauto-status-erro i { background: #f8ac59; }
 #hubauto-status.hubauto-status-versao i { background: #ed5565; }
+#hubauto-instalador { display: inline-block; margin-left: 8px; vertical-align: middle; font-size: 10px; color: #b26a00; white-space: nowrap; }
+#hubauto-instalador a { color: #1976d2; font-weight: 600; text-decoration: underline; }
 
 /* Andamento das consultas, no lugar da linha "Criada em" por alguns segundos */
 #hubauto-atividade { font-size: 11px; color: #888; }
@@ -601,6 +603,14 @@
 #hubauto-sinal .hubauto-sinal-ok { color: #1e7e34; font-weight: bold; }
 #hubauto-sinal .hubauto-sinal-aviso { color: #b26a00; font-weight: bold; }
 #hubauto-sinal .hubauto-sinal-ruim { color: #c62828; font-weight: bold; }
+#hubauto-sinal .hubauto-sinal-neutro { color: #4d5762; font-weight: bold; }
+/* Wi-Fi do roteador: senha visivel em fonte monoespacada */
+#hubauto-sinal .hs-valor { font-family: Consolas, "Courier New", monospace; font-weight: 700; letter-spacing: .3px; color: #2b333b; user-select: all; }
+#hubauto-sinal a.hubauto-sinal-btn.chat { background: #1976d2; }
+#hubauto-sinal .hs-caixa { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 5px 14px; align-items: baseline; padding: 8px 11px; border: 1px solid #d5dae0; border-radius: 6px; background: #f7f8fa; }
+#hubauto-sinal .hs-caixa .hs-r { color: #7a8591; font-size: 10.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+#hubauto-sinal .hs-nome { font-weight: 600; color: #2b333b; overflow-wrap: anywhere; }
+#hubauto-sinal .hs-vazio { color: #6b7682; }
 #hubauto-sinal .hubauto-sinal-carregando { color: #777; }
 #hubauto-sinal .hubauto-pontos i { font-style: normal; animation: hubauto-ponto 1.2s infinite; opacity: .2; }
 #hubauto-sinal .hubauto-pontos i:nth-child(2) { animation-delay: .2s; }
@@ -615,3 +625,83 @@
 #hubauto-sinal a.hubauto-sinal-btn.reiniciar { background: #e07b00; }
 #hubauto-sinal a.hubauto-sinal-btn.reiniciar-sim { background: #c62828; }
 #hubauto-sinal .hubauto-reinicio-aviso { color: #b3261e; display: inline-block; margin-top: 2px; }
+
+/* Popup "Localização": escolher de qual ponto do cliente enviar o mapa */
+#hubauto-end-popup {
+  position: fixed;
+  z-index: 99999;
+  width: 390px;
+  padding: 10px;
+  background: #fff;
+  color: #333;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  font-size: 12px;
+}
+#hubauto-end-popup .hp-titulo { margin: 0 0 6px; font-weight: bold; color: #666; }
+#hubauto-end-popup .hp-id { color: #999; font-weight: normal; }
+#hubauto-end-popup .hp-sem { color: #888; padding: 4px 0; }
+#hubauto-end-popup .he-lista { max-height: 320px; overflow-y: auto; }
+#hubauto-end-popup .he-item { display: block; width: 100%; text-align: left; padding: 6px 8px; margin-bottom: 4px; background: #fff; border: 1px solid #ddd; border-radius: 3px; cursor: pointer; }
+#hubauto-end-popup .he-item:hover:not(:disabled) { border-color: #1e88e5; background: #f3f9ff; }
+#hubauto-end-popup .he-item:disabled { cursor: not-allowed; opacity: 0.6; }
+#hubauto-end-popup .he-end { display: block; color: #666; margin-top: 2px; }
+#hubauto-end-popup .he-co { display: block; font-family: monospace; color: #2e7d32; margin-top: 2px; }
+#hubauto-end-popup .he-item:disabled .he-co { color: #b3261e; font-family: inherit; }
+
+/* Conexoes dos ultimos 3 dias (extrato do HubSoft) */
+#hubauto-extrato .hp-extrato { font-size: 12px; font-weight: normal; color: #1c84c6; cursor: pointer; text-decoration: underline dotted; }
+#hubauto-extrato-popup { position: fixed; overflow-y: auto; z-index: 99999; width: 360px; padding: 10px; background: #fff; color: #333; border: 1px solid #ccc; border-radius: 4px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25); font-size: 12px; font-family: Arial, Helvetica, sans-serif; text-align: left; }
+#hubauto-extrato-popup .hp-titulo { margin: 0 0 6px; font-weight: bold; color: #666; }
+#hubauto-extrato-popup .he-con { padding: 4px 0; border-top: 1px solid #eee; }
+#hubauto-extrato-popup .he-con div { color: #666; }
+#hubauto-extrato-popup .hp-on { color: #2e7d32; }
+#hubauto-extrato-popup .hp-sem { color: #888; padding: 4px 0; }
+
+/* Cliente com varios servicos: um cartao por servico (cabecalho + sinal + historico) */
+#hubauto-sinal .hubauto-grupo { margin: 10px 0; border: 1px solid #dfe3e8; border-radius: 6px; overflow: hidden; background: #fff; }
+#hubauto-sinal .hg-cab { transition: background .15s; padding: 7px 10px; background: #f5f6f8; border-bottom: 1px solid #dfe3e8; }
+#hubauto-sinal .hg-linha1 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+#hubauto-sinal .hg-linha1 b { font-size: 13px; font-weight: 600; color: #22272e; }
+#hubauto-sinal .hg-id { font-size: 11px; color: #6b7480; }
+#hubauto-sinal .hg-on { margin-left: auto; padding: 1px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+#hubauto-sinal .hg-on.hp-on { background: #e6f4ea; color: #1e7e34; }
+#hubauto-sinal .hg-on.hp-off { background: #fce8e6; color: #b3261e; }
+#hubauto-sinal .hg-end { margin-top: 2px; font-size: 11.5px; color: #6b7480; line-height: 1.35; }
+#hubauto-sinal .hg-corpo, #hubauto-sinal .hg-lista { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .25s ease, opacity .2s ease; }
+#hubauto-sinal .hg-int { overflow: hidden; min-height: 0; }
+#hubauto-sinal .hg-txt { padding: 7px 10px 8px; line-height: 1.55; }
+/* pasta: botao do topo que recolhe todos os pontos */
+#hubauto-sinal .hg-pasta { margin: 8px 0; }
+#hubauto-sinal .hg-mestre { display: inline-flex; align-items: center; gap: 7px; padding: 2px 10px 2px 0; font-weight: 600; color: #3b434c; line-height: 20px; cursor: pointer; user-select: none; }
+#hubauto-sinal .hg-ico { position: relative; flex: none; width: 13px; height: 20px; }
+#hubauto-sinal .hg-ico::before { content: ""; position: absolute; left: 0; top: 50%; width: 6px; height: 6px; margin: -7px 0 0 2px; border-right: 2px solid #4d5762; border-bottom: 2px solid #4d5762; border-radius: 1px; transform: rotate(45deg); transition: transform .25s ease, margin .25s ease, border-color .15s; }
+#hubauto-sinal .hg-mestre:hover .hg-ico::before { border-color: #1d2228; }
+#hubauto-sinal .hg-pasta.fechada .hg-ico::before { margin: -4px 0 0 -4px; transform: rotate(-45deg); }
+#hubauto-sinal .hg-pasta.fechada .hg-lista { grid-template-rows: 0fr; opacity: 0; }
+#hubauto-sinal .hg-lista > .hg-int > .hubauto-grupo:first-child { margin-top: 4px; }
+#hubauto-sinal .hp-extrato { font-weight: normal; color: #1c6fb8; cursor: pointer; text-decoration: none; }
+#hubauto-sinal .hp-extrato:hover { text-decoration: underline; }
+#hubauto-sinal .hg-cab { cursor: pointer; user-select: none; }
+#hubauto-sinal .hg-cab:hover { background: #eef0f3; }
+#hubauto-sinal .hg-seta { width: 7px; height: 7px; margin: 0 2px 3px 0; border-right: 2px solid #6b7480; border-bottom: 2px solid #6b7480; transform: rotate(45deg); transition: transform .15s; }
+#hubauto-sinal .hubauto-grupo.fechado .hg-seta { margin-bottom: 0; transform: rotate(-45deg); }
+#hubauto-sinal .hubauto-grupo.fechado .hg-corpo { grid-template-rows: 0fr; opacity: 0; }
+#hubauto-sinal .hubauto-grupo.fechado .hg-cab { border-bottom: 0; }
+
+/* Painel do ponto: grade rotulo | valor (rotulos alinhados em coluna, cada dado numa linha) e fonte de sistema mais limpa */
+#hubauto-sinal { font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif; font-variant-numeric: tabular-nums; }
+#hubauto-sinal .hg-txt { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 16px; row-gap: 9px; align-items: start; padding: 10px 12px 12px; font-size: 12.5px; line-height: 1.5; }
+#hubauto-sinal .hl { display: contents; }
+#hubauto-sinal .hl-r { color: #7a8591; font-size: 10.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; line-height: 19px; white-space: nowrap; }
+#hubauto-sinal .hl-v { min-width: 0; overflow-wrap: anywhere; color: #2b333b; }
+#hubauto-sinal .hl-todo { grid-column: 1 / -1; }
+#hubauto-sinal .hl-v .hubauto-sinal-ok, #hubauto-sinal .hl-v .hubauto-sinal-aviso, #hubauto-sinal .hl-v .hubauto-sinal-ruim, #hubauto-sinal .hl-v .hubauto-sinal-neutro, #hubauto-sinal .hl-v a.hs-resumo { font-weight: 600; }
+#hubauto-sinal .hl-v a[data-hubauto-ap] { font-weight: 600; }
+#hubauto-sinal .hg-linha1 b { font-weight: 600; }
+#hubauto-sinal .hs-nome.hubauto-sinal-ruim { color: #c62828; }
+#dados_capturados .hubauto-origem { margin: 2px 0 8px; font-size: 11px; font-weight: 600; color: #c62828; }
+.hubauto-oculto { display: none !important; }
+#dados_capturados .hubauto-origem:before { content: "ⓘ  "; }
+#dados_capturados b.hubauto-dp:after { content: ":"; }

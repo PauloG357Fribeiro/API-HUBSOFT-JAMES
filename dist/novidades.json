@@ -1,5 +1,15 @@
 [
   {
+    "versao": "2.0.5",
+    "data": "2026-12-06",
+    "itens": [
+      "Wi-Fi do roteador do cliente: o James mostra o nome e a senha (Intelbras e TP-Link) numa caixa própria, com o botão \"Preencher no chat\" que escreve a mensagem sem enviar.",
+      "Quando o chat abre sem dados capturados mas o cliente é achado pelo telefone, o painel mostra todos os dados (CPF/CNPJ, plano, login, nome, endereço, status), marcados como fornecidos pelo HubAuto.",
+      "Cartões dos pontos de serviço sempre visíveis, recolhidos por padrão, e fonte mais legível no painel de sinal.",
+      "O instalador HubAuto passa a ser necessário para o uso completo: se estiver fechado, não instalado ou desatualizado em relação ao site, aparece um aviso com o link ao lado da bolinha de status. A extensão continua funcionando normalmente."
+    ]
+  },
+  {
     "versao": "2.0.4",
     "data": "2026-11-24",
     "itens": [
