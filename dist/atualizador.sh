@@ -87,7 +87,7 @@ T="$(date +%s)$$"
 SHA=""
 # 1a fonte: lista de referencias do proprio git (sem cache e sem limite de consultas).
 # Linha util: "<4 hex de tamanho><sha de 40 hex> refs/heads/main"; o tr tira os bytes nulos da linha do HEAD.
-if baixar "https://github.com/$REPO.git/info/refs?service=git-upload-pack&t=$T" temp_refs.txt 2>/dev/null; then
+if baixar "https://github.com/$REPO.git/info/refs?service=git-upload-pack" temp_refs.txt 2>/dev/null; then
     SHA=$(tr -d '\000' < temp_refs.txt | sed -n 's/^.*\([0-9a-f]\{40\}\) refs\/heads\/main$/\1/p' | head -n 1)
 fi
 # 2a fonte (reserva): API do GitHub (limite de 60 consultas por hora por rede); o primeiro "sha" do JSON e o do commit

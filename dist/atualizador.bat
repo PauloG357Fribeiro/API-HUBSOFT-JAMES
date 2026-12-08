@@ -47,7 +47,7 @@ for /f "delims=" %%a in ("%LOCAL_VER%") do set LOCAL_VER=%%a
 set SHA=
 set LINHA=
 :: 1a fonte: lista de referencias do proprio git (sem cache e sem limite de consultas)
-%CURL% -o temp_refs.txt "https://github.com/%REPO%.git/info/refs?service=git-upload-pack&t=%RANDOM%%RANDOM%" 2>nul
+%CURL% -o temp_refs.txt "https://github.com/%REPO%.git/info/refs?service=git-upload-pack" 2>nul
 if not errorlevel 1 (
     for /f "tokens=1" %%a in ('findstr /r /c:" refs/heads/main$" temp_refs.txt 2^>nul') do set LINHA=%%a
     if defined LINHA set SHA=!LINHA:~4,40!
