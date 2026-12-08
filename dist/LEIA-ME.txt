@@ -22,6 +22,26 @@ ATUALIZAR
    seta circular) no card da extensao HubAuto.
 4. Feche e reabra a aba do James.
 
+ATUALIZAR NO LINUX
+-------------------------------
+O atualizador do Linux e o "Atualizador-linux" (um unico arquivo
+executavel). Baixe o certo para o seu computador no site do HubAuto
+(http://172.21.1.112:8090/):
+  - Atualizador-linux-x86_64   -> PC/notebook comum (Intel/AMD). Na duvida, e este.
+  - Atualizador-linux-aarch64  -> computador ARM (ex.: Raspberry Pi).
+Windows NAO usa estes arquivos: la e o atualizador.bat (ou Atualizador.exe).
+
+1. Guarde a pasta da extensao em um local FIXO (ex.: ~/hubauto/extensao),
+   a mesma que o Chrome carregou em chrome://extensions.
+2. Coloque o "Atualizador-linux-x86_64" dentro dessa pasta, abra o
+   terminal nela e rode (so na primeira vez e preciso o chmod):
+     chmod +x Atualizador-linux-x86_64
+     ./Atualizador-linux-x86_64
+   (Sem o executavel, o mesmo funciona com:  sh atualizador.sh )
+3. Aguarde a mensagem de conclusao. Precisa de curl ou wget instalado.
+4. Va em chrome://extensions e clique no botao de recarregar (seta
+   circular) no card da extensao HubAuto. Depois feche e reabra a aba do James.
+
 PROBLEMAS COMUNS
 -------------------------------
 - "A extensao sumiu da lista": a pasta foi movida ou apagada. Restaure-a

@@ -707,3 +707,20 @@
 .hubauto-oculto { display: none !important; }
 #dados_capturados .hubauto-origem:before { content: "ⓘ  "; }
 #dados_capturados b.hubauto-dp:after { content: ":"; }
+
+/* Corrigir texto do chat: balao de aviso acima do botao (ao lado do microfone) */
+#hubauto-corrigir-aviso {
+  display: none;
+  position: fixed;
+  z-index: 2147483000;
+  max-width: 280px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: #1e1e1e;
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.35;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+#hubauto-corrigir-aviso.erro { background: #b3261e; }

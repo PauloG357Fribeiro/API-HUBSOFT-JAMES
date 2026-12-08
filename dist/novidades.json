@@ -1,5 +1,14 @@
 [
   {
+    "versao": "2.0.9",
+    "data": "2026-12-08",
+    "itens": [
+      "Botão de varinha ao lado do microfone no chat do James: corrige a ortografia, a acentuação e a pontuação do texto digitado, sem enviar. Um segundo clique (ou Ctrl+Z) volta ao texto original.",
+      "Atualizador mais confiável: passa a consultar sempre o commit mais recente do GitHub, sem usar cópia guardada, e baixa todos os arquivos da extensão dessa mesma versão.",
+      "Atualizador para Linux (arquivo Atualizador-linux no site do HubAuto): mesma lógica do atualizador do Windows, para quem usa o Chrome no Linux."
+    ]
+  },
+  {
     "versao": "2.0.8",
     "data": "2026-12-08",
     "itens": [
