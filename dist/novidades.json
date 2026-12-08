@@ -1,5 +1,13 @@
 [
   {
+    "versao": "2.0.7",
+    "data": "2026-12-08",
+    "itens": [
+      "Login e senha PPPoE movidos para o popup do Login, uma caixa por ponto",
+      "n8n passa a bloquear só abaixo da versão mínima, não da mais recente"
+    ]
+  },
+  {
     "versao": "2.0.6",
     "data": "2026-12-08",
     "itens": [

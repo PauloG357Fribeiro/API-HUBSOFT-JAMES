@@ -546,6 +546,7 @@
 #hubauto-login-popup .hp-feed { border-left-color: #1e88e5; background: #f3f8fd; }
 #hubauto-login-popup .hp-cli { border-left-color: #43a047; background: #f4faf4; }
 #hubauto-login-popup .hp-cap { font-size: 10px; font-weight: bold; letter-spacing: .4px; text-transform: uppercase; color: #777; }
+#hubauto-login-popup .hp-ppp { border-left: 0; background: none; padding-left: 0; user-select: text; }
 #hubauto-login-popup .hp-feed .hp-cap { color: #1565c0; }
 #hubauto-login-popup .hp-cli .hp-cap { color: #2e7d32; }
 #hubauto-login-popup .hp-sec .hp-rede { margin-top: 2px; }
