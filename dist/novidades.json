@@ -1,5 +1,13 @@
 [
   {
+    "versao": "2.0.11",
+    "data": "2026-12-08",
+    "itens": [
+      "Acabou o falso aviso \"A extensão reportou um erro\" no HubAuto: erros de scripts da própria página do James deixam de acender o alerta; só vale erro do código da extensão, agora com a mensagem do erro.",
+      "O aviso de erro no programa HubAuto some sozinho se o erro não se repetir (3 minutos) e ao recarregar a extensão."
+    ]
+  },
+  {
     "versao": "2.0.10",
     "data": "2026-12-08",
     "itens": [
