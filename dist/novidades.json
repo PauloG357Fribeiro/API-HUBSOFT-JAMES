@@ -1,5 +1,13 @@
 [
   {
+    "versao": "2.0.6",
+    "data": "2026-12-08",
+    "itens": [
+      "Login e senha PPPoE de cada ponto no painel do cliente",
+      "Histórico de conexão dos últimos 5 dias (até as 10 mais recentes, com rolagem), consumo em MB quando abaixo de 1 GB"
+    ]
+  },
+  {
     "versao": "2.0.5",
     "data": "2026-12-06",
     "itens": [
