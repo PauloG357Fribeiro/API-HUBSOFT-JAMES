@@ -101,6 +101,7 @@ echo.
 
 if "%LOCAL_VER%"=="%REMOTE_VER%" (
     echo [2/3] A extensao ja esta atualizada. Nenhuma acao necessaria.
+    call :atualizar_exe
     goto fim
 )
 
@@ -159,6 +160,7 @@ for %%F in (%ARQUIVOS%) do (
     move /y "temp_%%F" "%%F" >nul
 )
 move /y temp_manifest.json manifest.json >nul
+call :atualizar_exe
 
 echo.
 echo [3/3] Atualizacao concluida. Versao %REMOTE_VER% instalada.
@@ -188,6 +190,35 @@ if exist temp_refs.txt del /q temp_refs.txt
 if exist temp_sha.txt del /q temp_sha.txt
 if exist temp_manifest.json del /q temp_manifest.json
 if "%SELF_UPDATE%"=="0" if exist atualizador_novo.bat del /q atualizador_novo.bat
+if exist Atualizador_novo.exe del /q Atualizador_novo.exe 2>nul
+if exist Atualizador_antigo.exe del /q Atualizador_antigo.exe 2>nul
+exit /b 0
+
+:atualizar_exe
+:: Troca o Atualizador.exe desta pasta pelo do GitHub (nao fatal; so se ja existir um aqui).
+:: Baixado pelo curl, o arquivo nao ganha a marca "veio da internet": o SmartScreen nao barra.
+:: Um .exe em execucao nao pode ser sobrescrito, mas pode ser RENOMEADO: o antigo vira Atualizador_antigo.exe
+:: (apagado na proxima rodada) e o novo assume o nome.
+if not exist Atualizador.exe exit /b 0
+%CURL% -o Atualizador_novo.exe "!BASE!/Atualizador.exe" 2>nul
+if errorlevel 1 goto exe_descartar
+for %%S in (Atualizador_novo.exe) do if %%~zS LSS 50000 goto exe_descartar
+findstr /b /c:"MZ" Atualizador_novo.exe >nul
+if errorlevel 1 goto exe_descartar
+fc /b Atualizador.exe Atualizador_novo.exe >nul
+if not errorlevel 1 goto exe_descartar
+if exist Atualizador_antigo.exe del /q Atualizador_antigo.exe 2>nul
+move /y Atualizador.exe Atualizador_antigo.exe >nul 2>nul
+if errorlevel 1 goto exe_descartar
+move /y Atualizador_novo.exe Atualizador.exe >nul 2>nul
+if errorlevel 1 (
+    move /y Atualizador_antigo.exe Atualizador.exe >nul 2>nul
+    goto exe_descartar
+)
+echo     O Atualizador.exe tambem foi atualizado.
+exit /b 0
+:exe_descartar
+if exist Atualizador_novo.exe del /q Atualizador_novo.exe 2>nul
 exit /b 0
 
 :validar_sha
