@@ -1,5 +1,12 @@
 [
   {
+    "versao": "2.0.8",
+    "data": "2026-12-08",
+    "itens": [
+      "Consumo do histórico de conexão corrigido (totais em GB, conversão de MB com fator 1000)"
+    ]
+  },
+  {
     "versao": "2.0.7",
     "data": "2026-12-08",
     "itens": [
