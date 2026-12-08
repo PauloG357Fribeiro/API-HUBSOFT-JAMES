@@ -1,5 +1,13 @@
 [
   {
+    "versao": "2.0.10",
+    "data": "2026-12-08",
+    "itens": [
+      "Clicar no aviso vermelho \"VERSÃO DESATUALIZADA\" pede ao programa HubAuto deste PC para atualizar a extensão na hora (abre o HubAuto se ele estiver fechado) e recarrega a página sozinho.",
+      "O botão de varinha do chat agora acompanha a altura dos botões do James quando o texto fica grande."
+    ]
+  },
+  {
     "versao": "2.0.9",
     "data": "2026-12-08",
     "itens": [
